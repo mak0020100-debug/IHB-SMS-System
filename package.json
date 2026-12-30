@@ -1,0 +1,7 @@
+{
+  "name":"ihb-sms-portal","version":"1.0.0","private":true,
+  "description":"IHB Limited KGPL Online Safety Management System prototype",
+  "main":"backend/server.js",
+  "scripts":{"start":"node backend/server.js","init-db":"node backend/db/init.js"},
+  "dependencies":{"better-sqlite3":"^11.7.0","express":"^4.21.2","helmet":"^8.0.0","express-rate-limit":"^7.5.0"}
+}
