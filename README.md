@@ -76,3 +76,49 @@ ihb-sms-portal/
     css/styles.css
     js/app.js
 ```
+
+## V16 development update — Electronic Permit-to-Work
+
+This development build adds an additive SQLite migration for the electronic PTW workflow. Existing V15 tables and records are retained.
+
+### PTW lifecycle
+
+`Draft → HSE Review → Awaiting Approval → Issued → In Progress → Work Completed → Closed`
+
+A permit may also be marked `Rejected` during review / approval. Work start is blocked unless the permit is `Issued`. PTW status changes are performed through the dedicated workflow action API; direct status edits for PTW-linked permits are rejected.
+
+### Included in this build
+
+- Work identification: permit type, station, work location, contractor, equipment, work description, scope and validity.
+- Required linked JSA and HIRA records from the same station.
+- Hazard selection from the central Hazard Master with permit-specific control measures.
+- Safety assessment fields for gas test, PPE, LOTO / isolation, barricading and emergency readiness.
+- HSE review observations, configured approval roles, issuance, work start, monitoring events, completion and closure notes.
+- Permit event log and application activity log entries.
+- Dashboard open-permit drill-down to Electronic PTW and a compact Back navigation control.
+- Admin master-data entry for `ptw_approval_roles` (default: Admin, HSE Manager, Station In-charge).
+
+### Important deployment note
+
+This remains a development / UAT prototype. The default approval roles are configurable but must be confirmed against IHB's approved delegation-of-authority matrix. Gas acceptance limits, permit-specific mandatory controls, isolation verification and statutory requirements must be configured and validated by IHB HSE before operational use. Do not use this prototype as the sole authority to permit field work. Render Free does not provide durable local SQLite storage across service restarts; configure persistent storage / managed database before entering production records.
+
+### Local run
+
+```powershell
+npm install
+npm start
+```
+
+The V16 schema is applied additively at server startup to the configured SQLite database.
+
+
+## V17 – Integrated PTW / JSA / HIRA workflow update
+
+- Sidebar label changed to **Permit to Work**; duplicate legacy Work Permit Management navigation removed.
+- Work Permit registration now creates the parent permit first and no longer requires selecting an existing JSA/HIRA at registration.
+- JSA workspace shows registered permits and allows one or more JSA records to be created against a permit.
+- JSA records support multiple job steps with hazard, consequence, likelihood, severity, control measures, and residual risk scoring.
+- TBT recording captures topic, conductor, participants, and supervisor confirmation.
+- HSE review submission is blocked until each linked JSA has job-step hazard assessments and a confirmed TBT record.
+- Database migration adds `permit_id` to JSA records and creates JSA step and TBT attendance tables without dropping existing data.
+- Risk bands used in the UI are illustrative and must be aligned with IHB's approved risk matrix before production use.

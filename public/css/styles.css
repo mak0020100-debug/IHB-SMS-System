@@ -5,3 +5,22 @@ body.dark{--bg:#101923;--surface:#172330;--text:#e8eef5;--muted:#9aaabd;--line:#
 @media(max-width:700px){.sidebar{transform:translateX(-100%);width:265px}.sidebar.open{transform:translateX(0)}.main{margin-left:0!important}.mobile-only{display:inline-block}.topbar{padding:0 13px}.top-user>div:nth-child(2){display:none}.content{padding:15px 12px 30px}.kpis{gap:9px}.kpi{padding:13px;min-height:100px}.kpi strong{font-size:23px}.snapshot-grid{grid-template-columns:1fr 1fr;gap:8px}.snapshot{padding:10px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.login-panel{padding:24px 20px}.demo-users{grid-template-columns:1fr 1fr}.mobile-shade.show{display:block;position:fixed;inset:0;background:#06182c88;z-index:4}}
 
 .password-wrap{position:relative}.password-wrap input{padding-right:48px}.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:7px;background:transparent;color:#66778a;display:grid;place-items:center}.password-toggle:hover{background:#edf2f7;color:#0d47a1}.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* V16 Electronic PTW workspace */
+.ptw-hazard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px;border:1px solid var(--line,#dce3eb);border-radius:10px}.ptw-hazard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--line,#dce3eb);border-radius:8px;background:var(--surface,#fff)}.ptw-hazard input[type=text]{min-width:130px;flex:1}.ptw-stage{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.ptw-stage span{font-size:12px;padding:7px 10px;border-radius:20px;background:#eaf1f8;color:#234b70;font-weight:600}.dark .ptw-hazard-grid,.dark .ptw-hazard{border-color:#34465b;background:#172638}.dark .ptw-stage span{background:#20384f;color:#d9eaff}
+@media(max-width:700px){.ptw-hazard-grid{grid-template-columns:1fr}}
+.back-nav{margin-right:10px;white-space:nowrap}.topbar{gap:10px}.topbar>div:nth-child(2){min-width:0}
+.ptw-event-list{margin-top:18px;border-top:1px solid var(--line,#dce3eb);padding-top:12px}.ptw-event{padding:9px 11px;margin:7px 0;border-left:3px solid #2d79b7;background:rgba(45,121,183,.06);border-radius:5px}.ptw-event small{display:block;color:#718096;margin-top:3px}.ptw-event p{margin:5px 0 0}
+
+/* V16.3 Master Data administration */
+.master-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.master-tools input{max-width:360px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.master-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+.master-table{width:100%;min-width:680px;border-collapse:collapse;table-layout:auto}
+.master-table th,.master-table td{padding:11px 12px;text-align:left;white-space:normal;word-break:normal;letter-spacing:normal;line-height:1.4;border-bottom:1px solid var(--line);vertical-align:middle}
+.master-table th{font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.master-table td{font-size:13px;max-width:320px}
+.master-table .master-actions{white-space:nowrap;min-width:185px}
+.master-form-card{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.master-form-card .form-grid{margin-top:12px}
+@media(max-width:700px){.master-tools{align-items:stretch;flex-direction:column}.master-tools input{max-width:none}.master-table{min-width:560px}}
