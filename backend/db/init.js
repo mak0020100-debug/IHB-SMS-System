@@ -1,5 +1,5 @@
 const Database=require('better-sqlite3');const path=require('path');const fs=require('fs');
-const dir=__dirname;fs.mkdirSync(dir,{recursive:true});const db=new Database(path.join(dir,'sms.db'));
+const dir=process.env.DB_PATH?path.dirname(process.env.DB_PATH):__dirname;fs.mkdirSync(dir,{recursive:true});const db=new Database(process.env.DB_PATH||path.join(dir,'sms.db'));
 db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
 db.exec(`
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, user_code TEXT UNIQUE, name TEXT NOT NULL,email TEXT UNIQUE, password TEXT NOT NULL, role TEXT NOT NULL, station_code TEXT, department TEXT, contractor TEXT, active INTEGER DEFAULT 1);

@@ -1,6 +1,6 @@
 ﻿const express=require('express'),path=require('path'),Database=require('better-sqlite3'),helmet=require('helmet'),rateLimit=require('express-rate-limit');
 const {issue,auth,allow,revoke}=require('./middleware/auth');
-const app=express(),PORT=process.env.PORT||3000,dbFile=path.join(__dirname,'db','sms.db');
+const app=express(),PORT=process.env.PORT||3000,dbFile=process.env.DB_PATH||path.join(__dirname,'db','sms.db');
 // Self-heal a fresh or uninitialised checkout: initialise SQLite before registering routes.
 require('fs').mkdirSync(path.dirname(dbFile),{recursive:true});
 let probe=new Database(dbFile);let hasUsers=false;try{probe.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'").get() && (hasUsers=true)}catch{}probe.close();
