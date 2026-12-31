@@ -2,7 +2,6 @@
 .env
 .env.*
 !.env.example
-backend/db/sms.db
 uploads/
 *.log
 .DS_Store
